@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drift-bft"
+version = "0.1.0"
+description = "Drift-aware adaptive Byzantine Fault Tolerance consensus protocol simulator"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "drift: drift detection tests",
+    "consensus: consensus protocol tests",
+    "safety: safety invariant tests",
+]
+
+[tool.ruff]
+exclude = [".venv", "__pycache__", "*.egg-info/"]
+
+[tool.ruff.lint]
+extend-select = ["E", "F", "I", "N", "W"]
